@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fefcf4;
+  --foreground: #151515;
+  --card: #ffffff;
+  --card-foreground: #151515;
+  --secondary: #f1efed;
+  --secondary-foreground: #151515;
+  --muted: #f1efed;
+  --muted-foreground: #9ba1a5;
+  --accent: #f1efed;
+  --accent-foreground: #151515;
+  --border: rgba(45, 109, 196, 0.18);
+  --ring: #2d6dc4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background-color: #fefcf4;
+  color: #151515;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Reference design typography (anujtiwari.ai.studio):
+   PP Writer -> Newsreader serif, PP Mori -> Geist sans, Million Feeling -> Caveat script */
+.font-writer {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+}
+.font-writer-book {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-weight: 450;
+}
+.font-writer-text {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+.font-mori {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+.font-mori-semibold {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-weight: 600;
+}
+.font-script {
+  font-family: var(--font-caveat), "Brush Script MT", cursive;
+}
+.font-mono-code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+.font-handwriting {
+  font-family: var(--font-handwriting), "Comic Sans MS", cursive;
+}
+.font-grotesk {
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-7px);
+  }
+  40%,
+  80% {
+    transform: translateX(7px);
+  }
+}
+.animate-shake {
+  animation: shake 0.38s ease-in-out;
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+.animate-wobble {
+  animation: wobble 1.6s ease-in-out infinite;
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(0.6);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-cd {
+  animation: spin-slow 4.5s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-cd {
+    animation: none;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: rise-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
+  }
+}
+
+/* Sky gradient used behind the project spread in the reference design */
+.sky-spread {
+  background: linear-gradient(180deg, #83b6df 0%, #cfe2f0 55%, #f7ebd8 100%);
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-6px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[drift_9s_ease-in-out_infinite_alternate\],
+  .animate-\[drift_12s_ease-in-out_infinite_alternate-reverse\],
+  .animate-\[drift_10s_ease-in-out_infinite_alternate\],
+  .animate-\[drift_14s_ease-in-out_infinite_alternate-reverse\] {
+    animation: none;
+  }
+}
