@@ -5,6 +5,7 @@ import { useCallback, useState } from 'react'
 
 import type { Profile } from '@/lib/content/types'
 import { AmbientAudio } from './AmbientAudio'
+import { CommandPalette } from './CommandPalette'
 import { CursorProvider } from './cursor-context'
 import { CustomCursor } from './CustomCursor'
 import { PortfolioChatbot } from './PortfolioChatbot'
@@ -27,6 +28,7 @@ export function SiteShell({ profile, children }: { profile: ShellProfile; childr
         <CustomCursor />
         <AmbientAudio />
         <PortfolioChatbot />
+        <CommandPalette profile={profile} />
         <SiteHeader name={profile.name} theme={isCaseStudy ? 'white' : 'blue'} />
         {children}
         <SiteFooter

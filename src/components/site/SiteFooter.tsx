@@ -3,6 +3,7 @@
 import Link from 'next/link'
 
 import { useCursor } from './cursor-context'
+import { SystemHealthBadge } from './SystemHealthBadge'
 
 export function SiteFooter({
   name,
@@ -25,7 +26,7 @@ export function SiteFooter({
     'inline-flex items-center justify-between gap-2 whitespace-nowrap uppercase transition-colors hover:text-[#151515]'
 
   return (
-    <footer className="relative z-30 w-full overflow-hidden bg-[#FEFCF4] pb-10 pt-6 text-[#2D6DC4]">
+    <footer className="relative z-30 w-full overflow-hidden bg-[#FEFCF4] pb-10 pt-6 text-[#2D6DC4] print:hidden">
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
         {showBuildTogether && (
           <div className="mb-14 flex justify-center md:mb-20">
@@ -43,7 +44,9 @@ export function SiteFooter({
               {role} · {year}
             </p>
           </Link>
-          <div className="font-mori flex items-center gap-10 text-[11px] tracking-[0.04em] text-[#2D6DC4]">
+          <div className="flex flex-col items-start gap-3 sm:items-end">
+            <SystemHealthBadge />
+            <div className="font-mori flex items-center gap-10 text-[11px] tracking-[0.04em] text-[#2D6DC4]">
             <a href={`mailto:${email}`} {...hover('arrow')} className={linkClass}>
               <span>EMAIL</span>
               <span aria-hidden="true" className="text-[10px]">
@@ -62,6 +65,7 @@ export function SiteFooter({
                 ↗
               </span>
             </a>
+            </div>
           </div>
         </div>
       </div>

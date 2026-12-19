@@ -15,6 +15,30 @@ export function SiteHeader({ name, theme = 'blue' }: { name: string; theme?: 'bl
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [pastHero, setPastHero] = useState(false)
+  const [dark, setDark] = useState(false)
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('rs_portfolio_theme')
+      if (saved === 'dark') {
+        document.documentElement.dataset.theme = 'dark'
+        setDark(true)
+      }
+    } catch {
+      // ignore
+    }
+  }, [])
+
+  const toggleTheme = () => {
+    const next = !dark
+    setDark(next)
+    document.documentElement.dataset.theme = next ? 'dark' : 'light'
+    try {
+      window.localStorage.setItem('rs_portfolio_theme', next ? 'dark' : 'light')
+    } catch {
+      // ignore
+    }
+  }
 
   useEffect(() => setMenuOpen(false), [pathname])
 
@@ -51,7 +75,7 @@ export function SiteHeader({ name, theme = 'blue' }: { name: string; theme?: 'bl
     <>
       <header
         className={cn(
-          'fixed left-0 right-0 top-0 z-50 transition-all duration-300',
+          'fixed left-0 right-0 top-0 z-50 transition-all duration-300 print:hidden',
           white
             ? 'bg-gradient-to-b from-[#151515]/65 via-[#151515]/30 to-transparent'
             : solid
@@ -97,7 +121,48 @@ export function SiteHeader({ name, theme = 'blue' }: { name: string; theme?: 'bl
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-4">
+          <div className="flex shrink-0 items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('rs:open-recruiter'))}
+              title="60-second Recruiter Brief"
+              className={cn(
+                'font-mono-code hidden cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[10px] uppercase tracking-[0.06em] transition-colors xl:inline-flex',
+                white
+                  ? 'border-[#FAD13B]/60 bg-[#FAD13B]/15 text-[#FAD13B] hover:bg-[#FAD13B] hover:text-[#151515]'
+                  : 'border-[#2D6DC4]/25 bg-[#FAD13B]/30 text-[#151515] hover:bg-[#FAD13B]',
+              )}
+            >
+              ⚡ Recruiter
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+              title={dark ? 'Light Mode' : 'Dark Mode'}
+              className={cn(
+                'font-mono-code hidden cursor-pointer items-center justify-center rounded border px-2 py-1.5 text-[11px] transition-colors md:inline-flex',
+                white
+                  ? 'border-[#FEFCF4]/40 text-[#FEFCF4] hover:border-[#FAD13B] hover:text-[#FAD13B]'
+                  : 'border-[#9BA1A5]/40 text-[#2D6DC4] hover:border-[#2D6DC4]',
+              )}
+            >
+              {dark ? '☀' : '☾'}
+            </button>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('rs:open-cmd'))}
+              aria-label="Open Command Palette"
+              title="Command Palette (Cmd+K / Ctrl+K)"
+              className={cn(
+                'font-mono-code hidden cursor-pointer items-center gap-1 rounded border px-2 py-1.5 text-[11px] transition-colors md:inline-flex',
+                white
+                  ? 'border-[#FEFCF4]/40 text-[#FEFCF4] hover:border-[#FAD13B] hover:text-[#FAD13B]'
+                  : 'border-[#9BA1A5]/40 text-[#2D6DC4] hover:border-[#2D6DC4]',
+              )}
+            >
+              ⌘K
+            </button>
             <Link
               href="/work-with-me"
               {...hover('small')}

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState, type FormEvent } from 'react'
 
 import { submitInquiry } from '@/app/(frontend)/work-with-me/actions'
+import { CallSlotPicker } from './CallSlotPicker'
 import { useCursor } from '@/components/site/cursor-context'
 import type { Profile } from '@/lib/content/types'
 import { cn } from '@/lib/utils'
@@ -269,6 +270,7 @@ export function WorkWithMePage({ profile }: { profile: Profile }) {
             </div>
           </div>
         </div>
+        <CallSlotPicker />
       </div>
     </main>
   )

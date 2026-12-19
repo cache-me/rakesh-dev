@@ -9,7 +9,12 @@ import { WorkSpread } from '@/components/work/WorkSpread'
 import type { Profile, Project } from '@/lib/content/types'
 import { cn } from '@/lib/utils'
 import { FluidBackground } from './FluidBackground'
+import { GitHubActivitySection } from './GitHubActivitySection'
+import { GuestbookSection } from './GuestbookSection'
 import { HeroStamp, RetroTv, Slash } from './HeroArt'
+import { JdMatchSection } from './JdMatchSection'
+import { SkillsMatrixSection } from './SkillsMatrixSection'
+import { TestimonialsSection } from './TestimonialsSection'
 
 const ease = [0.16, 1, 0.3, 1] as const
 const MotionLink = motion.create(Link)
@@ -146,6 +151,12 @@ export function HomePage({ profile, projects }: { profile: Profile; projects: Pr
       </section>
 
       <WorkSpread projects={projects} backdrop={profile.backdrop} />
+
+      <JdMatchSection />
+      <SkillsMatrixSection projects={projects} />
+      <GitHubActivitySection />
+      <TestimonialsSection />
+      <GuestbookSection />
 
       <section className="relative z-30 mx-auto w-full bg-[#FEFCF4] px-6 pb-16 pt-28 text-center md:pb-20 md:pt-36">
         <motion.h2

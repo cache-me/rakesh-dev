@@ -6,6 +6,7 @@ import { useState } from 'react'
 
 import { useCursor } from '@/components/site/cursor-context'
 import type { Project } from '@/lib/content/types'
+import { ArchitectureDiagram } from './ArchitectureDiagram'
 import { BrowserFrame, displayUrl } from './BrowserFrame'
 import { ProjectArtwork } from './ProjectArtwork'
 
@@ -227,6 +228,9 @@ export function CaseStudyPage({ project, more }: { project: Project; more: Proje
         {p.flow.length > 0 && (
           <div>
             <SectionHeading label="[ 06 · ARCHITECTURE & DATA FLOW ]" title="How A Request Moves" />
+            <div className="mb-8">
+              <ArchitectureDiagram title={p.title} techStack={p.techStack} />
+            </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {p.flow.map((step, i) => (
                 <motion.div
