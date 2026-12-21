@@ -29,7 +29,7 @@ export const SiteProfile: GlobalConfig = {
               type: 'textarea',
               required: true,
               defaultValue:
-                'Full-Stack Software Engineer with 4+ years building scalable web platforms, developer tools, and high-craft digital products.',
+                'Software Developer at Prodios Lab (since Aug 2023) building e-governance platforms for the Government of Uttarakhand — Apuni Sarkar, UCC Uttarakhand, ITDA Portal and UKSRL — with React, Next.js, NestJS and type-safe APIs (tRPC, ts-rest).',
             },
             {
               name: 'greetings',

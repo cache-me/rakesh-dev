@@ -12,21 +12,6 @@ export interface GuestbookEntry {
   created_at: string
 }
 
-const SEED_ENTRIES: Omit<GuestbookEntry, 'id' | 'created_at'>[] = [
-  {
-    name: 'Priya Nair',
-    role: 'Engineering Manager',
-    message: 'Loved the interactive architecture diagrams and JD Match analyzer — super easy to evaluate technical depth.',
-    emoji: '🚀',
-  },
-  {
-    name: 'Arjun Mehta',
-    role: 'Staff Engineer',
-    message: 'The Cmd+K palette + 90s Bollywood player combo is genius. Cleanest Next.js portfolio I have seen this year.',
-    emoji: '⚡',
-  },
-]
-
 async function getPool() {
   const payload = await getPayload({ config })
   return (payload.db as unknown as { pool?: { query: (sql: string, params?: unknown[]) => Promise<{ rows: GuestbookEntry[] }> } }).pool
@@ -43,15 +28,12 @@ async function ensureTable(pool: NonNullable<Awaited<ReturnType<typeof getPool>>
       created_at TIMESTAMPTZ DEFAULT NOW()
     )
   `)
-  const { rows } = await pool.query('SELECT id FROM portfolio_guestbook LIMIT 1')
-  if (rows.length === 0) {
-    for (const s of SEED_ENTRIES) {
-      await pool.query(
-        'INSERT INTO portfolio_guestbook (name, role, message, emoji) VALUES ($1, $2, $3, $4)',
-        [s.name, s.role, s.message, s.emoji],
-      )
-    }
-  }
+  // No seed entries: the wall starts empty and only shows real visitor notes.
+  // One-time cleanup of demo/test entries seeded before real data was adopted.
+  await pool.query(
+    'DELETE FROM portfolio_guestbook WHERE (name = $1 AND role = $2) OR (name = $3 AND role = $4) OR message = $5',
+    ['Priya Nair', 'Engineering Manager', 'Arjun Mehta', 'Staff Engineer', 'dmnkmkms'],
+  )
 }
 
 export async function GET() {

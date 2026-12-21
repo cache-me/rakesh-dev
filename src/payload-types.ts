@@ -220,7 +220,7 @@ export interface Project {
   id: number;
   title: string;
   /**
-   * URL of the case study, e.g. cloudpulse-telemetry → /projects/cloudpulse-telemetry
+   * URL of the case study, e.g. apuni-sarkar-eservices → /projects/apuni-sarkar-eservices
    */
   slug: string;
   /**
@@ -232,7 +232,7 @@ export interface Project {
    */
   category: string;
   /**
-   * Tech line on the artwork, e.g. NEXT.JS · GO · CLICKHOUSE
+   * Tech line on the artwork, e.g. REACT · NESTJS · TRPC
    */
   eyebrow?: string | null;
   /**

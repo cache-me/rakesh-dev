@@ -48,9 +48,9 @@ function buildHeatmap(eventDates: string[]): number[][] {
       if (real > 0) {
         col.push(Math.min(4, real))
       } else {
-        // Subtle deterministic pattern for older weeks outside GitHub's 90-day public event window
-        const seed = (date.getDate() * 17 + date.getMonth() * 31 + w * 7 + d * 13) % 11
-        col.push(seed > 7 ? 3 : seed > 4 ? 2 : seed > 2 ? 1 : 0)
+        // Only real public events are shown (GitHub's public events API covers ~90 days);
+        // days outside that window stay empty instead of showing a generated pattern.
+        col.push(0)
       }
     }
     grid.push(col)
@@ -62,50 +62,49 @@ function fallbackData(): GitHubStatsResponse {
   return {
     username: USERNAME,
     profileUrl: `https://github.com/${USERNAME}`,
-    publicRepos: 24,
-    followers: 42,
-    totalStars: 68,
+    publicRepos: 63,
+    followers: 21,
+    totalStars: 0,
     topLanguages: [
-      { name: 'TypeScript', pct: 48 },
-      { name: 'JavaScript', pct: 24 },
-      { name: 'Python', pct: 16 },
-      { name: 'SQL / Shell', pct: 12 },
+      { name: 'TypeScript', pct: 52 },
+      { name: 'JavaScript', pct: 43 },
+      { name: 'CSS', pct: 5 },
     ],
     repos: [
       {
-        name: 'developer-portfolio',
-        description: 'Full-stack interactive developer portfolio with Next.js 15, Payload CMS, Postgres & Claude RAG.',
+        name: 'rakesh-dev',
+        description: 'Active TypeScript project on GitHub.',
         language: 'TypeScript',
-        stars: 18,
-        forks: 4,
-        url: `https://github.com/${USERNAME}`,
+        stars: 0,
+        forks: 0,
+        url: `https://github.com/${USERNAME}/rakesh-dev`,
         updatedAt: new Date().toISOString(),
       },
       {
-        name: 'cloudpulse-engine',
-        description: 'Real-time observability & metrics ingestion pipeline built with Node.js, Redis & PostgreSQL.',
+        name: 'examsprep-ai',
+        description: 'Active TypeScript project on GitHub.',
         language: 'TypeScript',
-        stars: 22,
-        forks: 6,
-        url: `https://github.com/${USERNAME}`,
+        stars: 0,
+        forks: 0,
+        url: `https://github.com/${USERNAME}/examsprep-ai`,
         updatedAt: new Date().toISOString(),
       },
       {
-        name: 'synthflow-rag',
-        description: 'Lightweight vector retrieval and LLM guardrail toolkit for production AI assistants.',
+        name: 'ai-agent',
+        description: 'Active TypeScript project on GitHub.',
         language: 'TypeScript',
-        stars: 16,
-        forks: 3,
-        url: `https://github.com/${USERNAME}`,
+        stars: 0,
+        forks: 0,
+        url: `https://github.com/${USERNAME}/ai-agent`,
         updatedAt: new Date().toISOString(),
       },
       {
-        name: 'kubedeploy-cli',
-        description: 'Zero-downtime container deployment helper with health-check rollbacks.',
-        language: 'Go',
-        stars: 12,
-        forks: 2,
-        url: `https://github.com/${USERNAME}`,
+        name: 'drive-portfolio',
+        description: 'Active TypeScript project on GitHub.',
+        language: 'TypeScript',
+        stars: 0,
+        forks: 0,
+        url: `https://github.com/${USERNAME}/drive-portfolio`,
         updatedAt: new Date().toISOString(),
       },
     ],

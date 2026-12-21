@@ -85,21 +85,21 @@ export function CallSlotPicker() {
   }
 
   return (
-    <div className="mt-12 rounded-2xl border border-[#2D6DC4]/25 bg-[#151515] p-6 text-[#FEFCF4] md:p-8">
-      <span className="font-mono-code text-[10px] uppercase tracking-[0.08em] text-[#FAD13B]">
+    <div className="mt-12 rounded-2xl border border-[#9BA1A5]/25 bg-[#F1EFED] p-6 text-[#151515] md:p-8">
+      <span className="font-mono-code text-[10px] uppercase tracking-[0.08em] text-[#9BA1A5]">
         [ INSTANT SCHEDULER · NO THIRD-PARTY LOGIN ]
       </span>
-      <h2 className="font-writer mt-1 text-2xl text-[#FEFCF4] md:text-3xl">Book a 15-Min Intro Call</h2>
-      <p className="font-mori mt-1 text-xs text-[#9BA1A5]">
+      <h2 className="font-writer mt-1 text-2xl tracking-[-0.02em] text-[#2D6DC4] md:text-3xl">Book a 15-Min Intro Call</h2>
+      <p className="font-mori mt-1 text-xs text-[#151515]/65">
         Pick a weekday slot below — saved directly to Postgres with an instant `.ics` calendar invite.
       </p>
 
       {booked ? (
-        <div className="mt-6 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-5">
-          <p className="font-mori-semibold text-sm text-emerald-300">
+        <div className="mt-6 rounded-xl border border-emerald-600/30 bg-white p-5">
+          <p className="font-mori-semibold text-sm text-emerald-700">
             ✓ Call booked for {selectedDay} at {selectedSlot}
           </p>
-          <p className="font-mori mt-1 text-xs text-[#FEFCF4]/80">
+          <p className="font-mori mt-1 text-xs text-[#151515]/75">
             We’ve logged your slot for {name} ({email}). Download the calendar invite below:
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
@@ -113,7 +113,7 @@ export function CallSlotPicker() {
             <button
               type="button"
               onClick={() => setBooked(false)}
-              className="font-mono-code cursor-pointer rounded-lg border border-white/20 px-4 py-2 text-xs text-[#FEFCF4]/80 hover:border-[#FAD13B]"
+              className="font-mono-code cursor-pointer rounded-lg border border-[#2D6DC4]/30 px-4 py-2 text-xs text-[#2D6DC4] hover:bg-[#2D6DC4]/10"
             >
               Book another slot
             </button>
@@ -122,7 +122,7 @@ export function CallSlotPicker() {
       ) : (
         <form onSubmit={(e) => void book(e)} className="mt-6 space-y-4">
           <div>
-            <p className="font-mono-code mb-2 text-[10px] uppercase tracking-[0.08em] text-[#9BA1A5]">1. SELECT DAY</p>
+            <p className="font-mono-code mb-2 text-[10px] uppercase tracking-[0.08em] text-[#151515]/55">1. SELECT DAY</p>
             <div className="flex flex-wrap gap-2">
               {days.map((d) => (
                 <button
@@ -133,7 +133,7 @@ export function CallSlotPicker() {
                     'font-mono-code cursor-pointer rounded-lg border px-3 py-1.5 text-xs transition-colors',
                     selectedDay === d.iso
                       ? 'border-[#FAD13B] bg-[#FAD13B] text-[#151515]'
-                      : 'border-white/15 bg-white/5 text-[#FEFCF4]/85 hover:border-[#FAD13B]',
+                      : 'border-[#9BA1A5]/35 bg-[#FEFCF4] text-[#151515]/80 hover:border-[#FAD13B]',
                   )}
                 >
                   {d.label}
@@ -143,7 +143,7 @@ export function CallSlotPicker() {
           </div>
 
           <div>
-            <p className="font-mono-code mb-2 text-[10px] uppercase tracking-[0.08em] text-[#9BA1A5]">2. SELECT TIME (IST)</p>
+            <p className="font-mono-code mb-2 text-[10px] uppercase tracking-[0.08em] text-[#151515]/55">2. SELECT TIME (IST)</p>
             <div className="flex flex-wrap gap-2">
               {SLOTS.map((slot) => (
                 <button
@@ -154,7 +154,7 @@ export function CallSlotPicker() {
                     'font-mono-code cursor-pointer rounded-lg border px-3 py-1.5 text-xs transition-colors',
                     selectedSlot === slot
                       ? 'border-[#2D6DC4] bg-[#2D6DC4] text-[#FEFCF4]'
-                      : 'border-white/15 bg-white/5 text-[#FEFCF4]/85 hover:border-[#2D6DC4]',
+                      : 'border-[#9BA1A5]/35 bg-[#FEFCF4] text-[#151515]/80 hover:border-[#2D6DC4]',
                   )}
                 >
                   {slot}
@@ -168,24 +168,24 @@ export function CallSlotPicker() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name *"
-              className="font-mori rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-[#FEFCF4] outline-none placeholder:text-[#9BA1A5] focus:border-[#FAD13B]"
+              className="font-mori rounded-xl border border-[#9BA1A5]/35 bg-[#FEFCF4] px-3.5 py-2.5 text-sm text-[#151515] outline-none placeholder:text-[#9BA1A5] focus:border-[#2D6DC4]"
             />
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Work email *"
-              className="font-mori rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-[#FEFCF4] outline-none placeholder:text-[#9BA1A5] focus:border-[#FAD13B]"
+              className="font-mori rounded-xl border border-[#9BA1A5]/35 bg-[#FEFCF4] px-3.5 py-2.5 text-sm text-[#151515] outline-none placeholder:text-[#9BA1A5] focus:border-[#2D6DC4]"
             />
             <input
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               placeholder="Topic"
-              className="font-mori rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-[#FEFCF4] outline-none placeholder:text-[#9BA1A5] focus:border-[#FAD13B]"
+              className="font-mori rounded-xl border border-[#9BA1A5]/35 bg-[#FEFCF4] px-3.5 py-2.5 text-sm text-[#151515] outline-none placeholder:text-[#9BA1A5] focus:border-[#2D6DC4]"
             />
           </div>
 
-          {error && <p className="font-mono-code text-xs text-[#FAD13B]">{error}</p>}
+          {error && <p className="font-mono-code text-xs text-rose-600">{error}</p>}
 
           <button
             type="submit"

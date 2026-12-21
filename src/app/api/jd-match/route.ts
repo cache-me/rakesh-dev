@@ -60,7 +60,7 @@ function buildFallbackAnalysis(
   const portfolioSkills = new Set<string>()
   for (const p of projects) p.techStack.forEach((t) => portfolioSkills.add(t.toLowerCase()))
   for (const e of experiences) e.techStack.forEach((t) => portfolioSkills.add(t.toLowerCase()))
-  ;['typescript', 'javascript', 'react', 'next.js', 'node.js', 'postgresql', 'postgres', 'docker', 'tailwind', 'rest', 'sql', 'git', 'ai', 'rag', 'full-stack', 'frontend', 'backend', 'system design'].forEach((s) =>
+  ;['typescript', 'javascript', 'react', 'next.js', 'node.js', 'nestjs', 'express.js', 'mongodb', 'prisma', 'tailwind', 'shadcn/ui', 'trpc', 'ts-rest', 'rest', 'git', 'github', 'full-stack', 'frontend', 'backend', 'mern'].forEach((s) =>
     portfolioSkills.add(s),
   )
 
@@ -89,8 +89,8 @@ function buildFallbackAnalysis(
     summary:
       matchedSkills.length > 0
         ? `Rakesh Swain matches ${matchedSkills.length} of ${jdMentioned.length} key technical requirements (${matchedSkills.slice(0, 5).join(', ')}) with proven end-to-end production delivery.`
-        : 'Rakesh Swain brings 4+ years of full-stack engineering across React, Next.js, Node.js, PostgreSQL, and cloud infrastructure — aligning well with product-focused engineering roles.',
-    matchedSkills: matchedSkills.length > 0 ? matchedSkills : ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'Docker'],
+        : 'Rakesh Swain is a Software Developer at Prodios Lab building e-governance platforms (Apuni Sarkar, UCC Uttarakhand, ITDA) with React, Next.js, NestJS and type-safe APIs — aligning well with full-stack product roles.',
+    matchedSkills: matchedSkills.length > 0 ? matchedSkills : ['TypeScript', 'React', 'Next.js', 'NestJS', 'Node.js', 'tRPC'],
     missingOrGrowSkills,
     relevantProjects: scoredProjects.map(({ p, hits }) => ({
       title: p.title,
@@ -101,8 +101,8 @@ function buildFallbackAnalysis(
           : p.summary.slice(0, 110) + (p.summary.length > 110 ? '…' : ''),
     })),
     talkingPoints: [
-      `Ask about ${scoredProjects[0]?.p.title ?? 'CloudPulse'}: how Rakesh architected the end-to-end data flow, APIs, and UI performance.`,
-      `Discuss production reliability: database schema design, caching, and zero-downtime deployments across ${experiences[0]?.company ?? 'recent roles'}.`,
+      `Ask about ${scoredProjects[0]?.p.title ?? 'Apuni Sarkar'}: how Rakesh built the end-to-end data flow, APIs, and UI for citizens.`,
+      `Discuss production reliability: secure authentication, payment gateway integration, and type-safe APIs across ${experiences[0]?.company ?? 'recent roles'}.`,
       missingOrGrowSkills.length > 0
         ? `Explore ramp-up speed on ${missingOrGrowSkills.slice(0, 2).join(' & ')} given his strong fundamentals in ${matchedSkills.slice(0, 2).join(' and ') || 'full-stack TypeScript'}.`
         : 'Dive into system design tradeoffs and how he balances shipping velocity with clean architecture.',

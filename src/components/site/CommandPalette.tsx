@@ -30,6 +30,12 @@ export function CommandPalette({ profile }: { profile: ShellProfile }) {
       { id: 'resume', label: 'Interactive Resume & PDF Download', hint: '/resume', category: 'Recruiter', action: () => router.push('/resume') },
       { id: 'jd', label: 'AI Job Description Match Analyzer', hint: '/#jd-match', category: 'Recruiter', action: () => router.push('/#jd-match') },
       { id: 'work-with-me', label: 'Hire / Book a Call', hint: '/work-with-me', category: 'Recruiter', action: () => router.push('/work-with-me') },
+      { id: 'recruiter-faq', label: 'Recruiter FAQ & Hiring Snapshot', hint: '/#recruiter-snapshot', category: 'Recruiter', action: () => router.push('/#recruiter-snapshot') },
+      { id: 'video-intro', label: '60-Second Video Intro', hint: '/#video-intro', category: 'Recruiter', action: () => router.push('/#video-intro') },
+      { id: 'coding-profiles', label: 'LeetCode & Codeforces Stats', hint: '/#coding-profiles', category: 'Recruiter', action: () => router.push('/#coding-profiles') },
+      { id: 'share-pack', label: 'Copy Recruiter Share Pack', hint: '/#share-pack', category: 'Recruiter', action: () => router.push('/#share-pack') },
+      { id: 'jd-resume', label: 'JD-Tailored Resume Generator', hint: '/#jd-resume', category: 'Recruiter', action: () => router.push('/#jd-resume') },
+      { id: 'tz-overlap', label: 'Timezone Overlap Visualizer', hint: '/#tz-overlap', category: 'Recruiter', action: () => router.push('/#tz-overlap') },
       { id: 'home', label: 'Home', hint: '/', category: 'Navigate', action: () => router.push('/') },
       { id: 'about', label: 'About & 90s Bollywood Player', hint: '/about', category: 'Navigate', action: () => router.push('/about') },
       { id: 'experience', label: 'Work Experience', hint: '/experience', category: 'Navigate', action: () => router.push('/experience') },
@@ -37,6 +43,7 @@ export function CommandPalette({ profile }: { profile: ShellProfile }) {
       { id: 'blogs', label: 'Engineering Blogs', hint: '/blogs', category: 'Navigate', action: () => router.push('/blogs') },
       { id: 'playground', label: 'Playground & Arcade Games', hint: '/playground', category: 'Navigate', action: () => router.push('/playground') },
       { id: 'terminal', label: 'Interactive Developer Terminal (CLI)', hint: '/terminal', category: 'Navigate', action: () => router.push('/terminal') },
+      { id: 'interview', label: 'AI Mock Interview — Interview Rakesh', hint: '/interview', category: 'Recruiter', action: () => router.push('/interview') },
       { id: 'github', label: 'Open GitHub Profile', hint: 'github.com/cache-me', category: 'Links', action: () => window.open(profile.githubUrl, '_blank', 'noopener,noreferrer') },
       { id: 'linkedin', label: 'Open LinkedIn Profile', hint: 'linkedin.com', category: 'Links', action: () => window.open(profile.linkedinUrl, '_blank', 'noopener,noreferrer') },
       { id: 'email', label: `Email ${profile.email}`, hint: 'mailto', category: 'Links', action: () => { window.location.href = `mailto:${profile.email}` } },
@@ -212,10 +219,10 @@ export function CommandPalette({ profile }: { profile: ShellProfile }) {
 
                 <div className="mt-5 grid grid-cols-2 gap-3">
                   {[
-                    ['Experience', '4+ Years'],
-                    ['Shipped', '30+ Products'],
+                    ['Experience', 'Since Dec 2022'],
+                    ['Employer', 'Prodios Lab'],
                     ['Availability', 'Open to Roles'],
-                    ['Location', 'India · Remote OK'],
+                    ['Location', 'Dehradun · IST'],
                   ].map(([k, v]) => (
                     <div key={k} className="rounded-xl border border-[#9BA1A5]/25 bg-[#F1EFED]/65 p-3">
                       <p className="font-mono-code text-[10px] uppercase tracking-[0.06em] text-[#9BA1A5]">{k}</p>
@@ -227,7 +234,7 @@ export function CommandPalette({ profile }: { profile: ShellProfile }) {
                 <div className="mt-5">
                   <p className="font-mono-code text-[10px] uppercase tracking-[0.08em] text-[#9BA1A5]">CORE STACK</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
-                    {['TypeScript', 'Next.js 15', 'React', 'Node.js', 'PostgreSQL', 'Docker', 'Redis', 'AWS', 'AI / RAG'].map((s) => (
+                    {['TypeScript', 'Next.js', 'React', 'NestJS', 'Node.js', 'tRPC', 'Prisma', 'MongoDB', 'Tailwind CSS', 'shadcn/ui'].map((s) => (
                       <span key={s} className="font-mono-code rounded-full border border-[#2D6DC4]/25 bg-[#2D6DC4]/8 px-2.5 py-1 text-[11px] text-[#2D6DC4]">
                         {s}
                       </span>
@@ -238,9 +245,9 @@ export function CommandPalette({ profile }: { profile: ShellProfile }) {
                 <div className="mt-5">
                   <p className="font-mono-code text-[10px] uppercase tracking-[0.08em] text-[#9BA1A5]">TOP 3 HIGHLIGHTS</p>
                   <ul className="font-mori mt-2 space-y-2 text-xs leading-relaxed text-[#151515]/85">
-                    <li>• Built end-to-end full-stack platforms handling real-time telemetry, payments, and AI workflows.</li>
-                    <li>• Strong ownership across database schemas, REST/GraphQL APIs, cloud infra, and polished UI.</li>
-                    <li>• Hands-on with production LLM/RAG systems, vector search, and performance optimization.</li>
+                    <li>• Building e-governance platforms for the Government of Uttarakhand — Apuni Sarkar, UCC and ITDA.</li>
+                    <li>• Type-safe full-stack delivery with React, Next.js, NestJS, tRPC and ts-rest — from database to accessible UI.</li>
+                    <li>• Integrated Aadhaar authentication and CSC &amp; SBI payment gateways for secure citizen services.</li>
                   </ul>
                 </div>
               </div>

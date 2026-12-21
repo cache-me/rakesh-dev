@@ -8,13 +8,19 @@ import { useCursor } from '@/components/site/cursor-context'
 import { WorkSpread } from '@/components/work/WorkSpread'
 import type { Profile, Project } from '@/lib/content/types'
 import { cn } from '@/lib/utils'
+import { CodingProfilesSection } from './CodingProfilesSection'
 import { FluidBackground } from './FluidBackground'
 import { GitHubActivitySection } from './GitHubActivitySection'
 import { GuestbookSection } from './GuestbookSection'
 import { HeroStamp, RetroTv, Slash } from './HeroArt'
 import { JdMatchSection } from './JdMatchSection'
+import { JdResumeSection } from './JdResumeSection'
+import { RecruiterSnapshotSection } from './RecruiterSnapshotSection'
+import { SharePackSection } from './SharePackSection'
 import { SkillsMatrixSection } from './SkillsMatrixSection'
 import { TestimonialsSection } from './TestimonialsSection'
+import { TimezoneOverlapSection } from './TimezoneOverlapSection'
+import { VideoIntroSection } from './VideoIntroSection'
 
 const ease = [0.16, 1, 0.3, 1] as const
 const MotionLink = motion.create(Link)
@@ -153,10 +159,16 @@ export function HomePage({ profile, projects }: { profile: Profile; projects: Pr
       <WorkSpread projects={projects} backdrop={profile.backdrop} />
 
       <JdMatchSection />
+      <JdResumeSection />
       <SkillsMatrixSection projects={projects} />
       <GitHubActivitySection />
       <TestimonialsSection />
       <GuestbookSection />
+      <RecruiterSnapshotSection />
+      <VideoIntroSection />
+      <CodingProfilesSection />
+      <SharePackSection profile={profile} projects={projects} />
+      <TimezoneOverlapSection />
 
       <section className="relative z-30 mx-auto w-full bg-[#FEFCF4] px-6 pb-16 pt-28 text-center md:pb-20 md:pt-36">
         <motion.h2

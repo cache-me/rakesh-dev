@@ -24,7 +24,7 @@ export const Projects: CollectionConfig = {
               type: 'text',
               required: true,
               unique: true,
-              admin: { description: 'URL of the case study, e.g. cloudpulse-telemetry → /projects/cloudpulse-telemetry' },
+              admin: { description: 'URL of the case study, e.g. apuni-sarkar-eservices → /projects/apuni-sarkar-eservices' },
             },
             {
               name: 'subtitle',
@@ -41,7 +41,7 @@ export const Projects: CollectionConfig = {
             {
               name: 'eyebrow',
               type: 'text',
-              admin: { description: 'Tech line on the artwork, e.g. NEXT.JS · GO · CLICKHOUSE' },
+              admin: { description: 'Tech line on the artwork, e.g. REACT · NESTJS · TRPC' },
             },
             {
               name: 'duration',

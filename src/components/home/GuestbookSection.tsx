@@ -57,7 +57,7 @@ export function GuestbookSection() {
   }
 
   return (
-    <section className="relative z-30 mx-auto w-full bg-[#FEFCF4] px-6 py-16 md:px-12 md:py-20">
+    <section id="guestbook" className="relative z-30 mx-auto w-full scroll-mt-24 bg-[#FEFCF4] px-6 py-16 md:px-12 md:py-20">
       <div className="mx-auto max-w-[1280px]">
         <div className="border-b border-[#9BA1A5]/25 pb-5">
           <span className="font-mono-code text-[11px] uppercase tracking-[0.08em] text-[#9BA1A5]">
@@ -119,6 +119,14 @@ export function GuestbookSection() {
           </form>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+            {entries.length === 0 && (
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#9BA1A5]/40 bg-[#F1EFED]/50 p-8 text-center sm:col-span-2">
+                <span className="text-2xl">✍️</span>
+                <p className="font-mori mt-2 text-sm text-[#151515]/75">
+                  Be the first to sign the guestbook — your note will appear here live.
+                </p>
+              </div>
+            )}
             {entries.slice(0, 6).map((entry) => (
               <div key={entry.id} className="flex flex-col justify-between rounded-2xl border border-[#9BA1A5]/25 bg-[#FEFCF4] p-5">
                 <p className="font-mori text-sm leading-relaxed text-[#151515]/85">

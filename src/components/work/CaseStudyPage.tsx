@@ -9,6 +9,7 @@ import type { Project } from '@/lib/content/types'
 import { ArchitectureDiagram } from './ArchitectureDiagram'
 import { BrowserFrame, displayUrl } from './BrowserFrame'
 import { ProjectArtwork } from './ProjectArtwork'
+import { ProjectExplainer } from './ProjectExplainer'
 
 const eyebrow = 'font-mori text-[11px] uppercase tracking-[0.08em] text-[#9BA1A5]'
 const reveal = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 } }
@@ -135,6 +136,10 @@ export function CaseStudyPage({ project, more }: { project: Project; more: Proje
             ))}
           </div>
         )}
+
+        <div className="mt-12">
+          <ProjectExplainer slug={p.slug} />
+        </div>
       </section>
 
       <section className="mx-auto max-w-[1280px] space-y-16 px-6 pb-20 md:space-y-24 md:px-12 md:pb-28">

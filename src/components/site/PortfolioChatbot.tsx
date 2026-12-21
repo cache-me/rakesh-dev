@@ -11,6 +11,34 @@ interface Message {
   sources?: string[]
 }
 
+interface SpeechRecognitionLike {
+  lang: string
+  interimResults: boolean
+  continuous: boolean
+  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null
+  onend: (() => void) | null
+  onerror: (() => void) | null
+  start: () => void
+  stop: () => void
+}
+
+type SpeechRecognitionCtor = new () => SpeechRecognitionLike
+
+function getSpeechRecognition(): SpeechRecognitionCtor | null {
+  if (typeof window === 'undefined') return null
+  const w = window as unknown as { SpeechRecognition?: SpeechRecognitionCtor; webkitSpeechRecognition?: SpeechRecognitionCtor }
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null
+}
+
+function speak(text: string) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
+  window.speechSynthesis.cancel()
+  const utterance = new SpeechSynthesisUtterance(text.replace(/[*#`_>]/g, '').slice(0, 1200))
+  utterance.lang = 'en-IN'
+  utterance.rate = 1.02
+  window.speechSynthesis.speak(utterance)
+}
+
 const STARTERS = [
   'Tell me about Rakesh',
   'What are his top projects?',
@@ -30,11 +58,58 @@ export function PortfolioChatbot() {
     },
   ])
 
+  const [voiceOn, setVoiceOn] = useState(false)
+  const [listening, setListening] = useState(false)
+  const [micSupported, setMicSupported] = useState(false)
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null)
   const endRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, loading, open])
+
+  useEffect(() => {
+    setMicSupported(getSpeechRecognition() !== null)
+  }, [])
+
+  useEffect(() => {
+    if (!open) {
+      recognitionRef.current?.stop()
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel()
+    }
+  }, [open])
+
+  const toggleMic = () => {
+    if (listening) {
+      recognitionRef.current?.stop()
+      return
+    }
+    const Ctor = getSpeechRecognition()
+    if (!Ctor) return
+    const recognition = new Ctor()
+    recognition.lang = 'en-IN'
+    recognition.interimResults = true
+    recognition.continuous = false
+    let finalText = ''
+    recognition.onresult = (event) => {
+      let interim = ''
+      for (let i = 0; i < event.results.length; i++) {
+        const result = event.results[i]
+        if (result.isFinal) finalText += result[0].transcript
+        else interim += result[0].transcript
+      }
+      setInput(finalText || interim)
+    }
+    recognition.onerror = () => setListening(false)
+    recognition.onend = () => {
+      setListening(false)
+      recognitionRef.current = null
+      if (finalText.trim()) void send(finalText)
+    }
+    recognitionRef.current = recognition
+    setListening(true)
+    recognition.start()
+  }
 
   const send = async (text: string) => {
     const trimmed = text.trim()
@@ -60,6 +135,7 @@ export function PortfolioChatbot() {
           { role: 'assistant', content: data.error || 'Could not reach the assistant right now.' },
         ])
       } else {
+        if (voiceOn && data.reply) speak(data.reply)
         setMessages((prev) => [
           ...prev,
           {
@@ -115,6 +191,25 @@ export function PortfolioChatbot() {
                   Claude · RAG Vector DB · Portfolio Only
                 </p>
               </div>
+              <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  if (voiceOn && typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel()
+                  setVoiceOn((v) => !v)
+                }}
+                aria-pressed={voiceOn}
+                aria-label={voiceOn ? 'Turn off spoken replies' : 'Read replies aloud'}
+                title={voiceOn ? 'Voice replies on' : 'Voice replies off'}
+                className={cn(
+                  'flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border text-xs transition-colors',
+                  voiceOn
+                    ? 'border-[#FAD13B] bg-[#FAD13B] text-[#151515]'
+                    : 'border-[#FEFCF4]/30 text-[#FEFCF4] hover:bg-[#FEFCF4] hover:text-[#2D6DC4]',
+                )}
+              >
+                {voiceOn ? '🔊' : '🔈'}
+              </button>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -123,6 +218,7 @@ export function PortfolioChatbot() {
               >
                 ✕
               </button>
+              </div>
             </div>
 
             <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
@@ -183,9 +279,26 @@ export function PortfolioChatbot() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about Rakesh's projects, skills..."
+                placeholder={listening ? 'Listening… speak now' : "Ask about Rakesh's projects, skills..."}
                 className="font-mori flex-1 rounded-lg border border-[#9BA1A5]/35 bg-[#FEFCF4] px-3 py-2 text-xs text-[#151515] placeholder:text-[#9BA1A5] focus:border-[#2D6DC4] focus:outline-none"
               />
+              {micSupported && (
+                <button
+                  type="button"
+                  onClick={toggleMic}
+                  disabled={loading}
+                  aria-pressed={listening}
+                  aria-label={listening ? 'Stop voice input' : 'Ask with your voice'}
+                  className={cn(
+                    'flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border text-sm transition-colors disabled:opacity-50',
+                    listening
+                      ? 'animate-pulse border-rose-500 bg-rose-500 text-white'
+                      : 'border-[#2D6DC4]/30 bg-[#FEFCF4] text-[#2D6DC4] hover:bg-[#2D6DC4]/10',
+                  )}
+                >
+                  🎙
+                </button>
+              )}
               <button
                 type="submit"
                 disabled={loading || !input.trim()}

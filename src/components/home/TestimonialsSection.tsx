@@ -2,58 +2,50 @@
 
 import { motion } from 'motion/react'
 
-interface Testimonial {
-  quote: string
-  author: string
-  role: string
-  company: string
-  metric: string
-}
+const LINKEDIN_URL = 'https://www.linkedin.com/in/rakesh-kumar-swain-8259a7164'
 
-const TESTIMONIALS: Testimonial[] = [
+const CARDS = [
   {
-    quote:
-      'Rakesh is the rare engineer who can design a Postgres schema at 10 AM, debug a Docker networking issue at noon, and ship a silky-smooth React interface before standup the next morning.',
-    author: 'Siddharth Verma',
-    role: 'VP of Engineering',
-    company: 'CloudPulse Systems',
-    metric: 'Cut p95 API latency by 48%',
+    badge: 'LinkedIn',
+    title: 'Recommendations on LinkedIn',
+    text: 'Read what colleagues, mentors and collaborators have written about working with me — directly on my LinkedIn profile.',
+    cta: 'Read on LinkedIn ↗',
+    href: LINKEDIN_URL,
+    external: true,
   },
   {
-    quote:
-      'When we needed our AI workflow engine in production in 3 weeks, Rakesh owned the entire architecture — from RAG retrieval guardrails to the frontend experience. Zero regressions after launch.',
-    author: 'Ananya Deshmukh',
-    role: 'Head of Product',
-    company: 'SynthFlow AI',
-    metric: 'Shipped 3 weeks ahead of roadmap',
+    badge: 'Masai School',
+    title: 'Mentor feedback at Masai',
+    text: 'Completed the Full Stack Development program at Masai School with extremely positive feedback from mentors, building a dynamic e-commerce webapp and three more major projects from scratch.',
+    cta: 'See my education ↓',
+    href: '/about',
+    external: false,
   },
   {
-    quote:
-      'His code reviews raised the bar for the whole team. Clear communication, pragmatic tradeoffs, and a strong bias toward shipping reliable software instead of over-engineering.',
-    author: 'Karan Malhotra',
-    role: 'Staff Software Engineer',
-    company: 'Nexus Pay',
-    metric: '99.98% checkout uptime',
+    badge: 'Guestbook',
+    title: 'Leave a note below',
+    text: 'Visitors, recruiters and collaborators — sign the guestbook on this page with a kind word, feedback, or hello. Every note is saved and shown live.',
+    cta: 'Sign the guestbook ↓',
+    href: '#guestbook',
+    external: false,
   },
 ]
 
 export function TestimonialsSection() {
   return (
-    <section className="relative z-30 mx-auto w-full bg-[#F1EFED]/60 px-6 py-16 md:px-12 md:py-20">
+    <section className="relative z-30 mx-auto w-full bg-[#F1EFED] px-6 py-16 md:px-12 md:py-20">
       <div className="mx-auto max-w-[1280px]">
         <div className="border-b border-[#9BA1A5]/25 pb-5">
           <span className="font-mono-code text-[11px] uppercase tracking-[0.08em] text-[#9BA1A5]">
-            [ RECOMMENDATIONS · MANAGERS & PEERS ]
+            [ KIND WORDS · REAL PEOPLE, REAL PROFILES ]
           </span>
-          <h2 className="font-writer mt-2 text-3xl tracking-[-0.03em] text-[#2D6DC4] md:text-5xl">
-            What leaders say
-          </h2>
+          <h2 className="font-writer mt-2 text-3xl tracking-[-0.03em] text-[#2D6DC4] md:text-5xl">Recommendations</h2>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {TESTIMONIALS.map((item, idx) => (
-            <motion.figure
-              key={item.author}
+          {CARDS.map((item, idx) => (
+            <motion.article
+              key={item.title}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
@@ -62,19 +54,19 @@ export function TestimonialsSection() {
             >
               <div>
                 <span className="font-mono-code inline-block rounded-full bg-[#FAD13B]/35 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.06em] text-[#151515]">
-                  {item.metric}
+                  {item.badge}
                 </span>
-                <blockquote className="font-writer-text mt-4 text-base leading-relaxed text-[#151515]/90">
-                  “{item.quote}”
-                </blockquote>
+                <h3 className="font-writer mt-4 text-xl text-[#151515]">{item.title}</h3>
+                <p className="font-mori mt-2 text-sm leading-relaxed text-[#151515]/80">{item.text}</p>
               </div>
-              <figcaption className="mt-6 border-t border-[#9BA1A5]/20 pt-4">
-                <p className="font-mori-semibold text-sm text-[#2D6DC4]">{item.author}</p>
-                <p className="font-mono-code text-[11px] text-[#9BA1A5]">
-                  {item.role} · {item.company}
-                </p>
-              </figcaption>
-            </motion.figure>
+              <a
+                href={item.href}
+                {...(item.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                className="font-mono-code mt-6 inline-flex w-fit border-b border-[#2D6DC4] pb-0.5 text-xs text-[#2D6DC4] transition-colors hover:text-[#151515]"
+              >
+                {item.cta}
+              </a>
+            </motion.article>
           ))}
         </div>
       </div>
